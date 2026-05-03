@@ -1,24 +1,21 @@
-#include "display_light.h"
+#pragma once
 
 #ifdef USE_ARDUINO
+
+#include "esphome/components/switch/switch.h"
+#include "esphome/components/midea/air_conditioner.h"
 
 namespace esphome {
 namespace midea {
 namespace ac {
 
-void DisplayLightSwitch::write_state(bool state) {
-  if (this->parent_->mode == climate::ClimateMode::CLIMATE_MODE_OFF) {
-    this->publish_state(false);
-    return;
-  }
+class DisplayLightSwitch : public switch_::Switch, public Parented<AirConditioner> {
+ public:
+  DisplayLightSwitch() = default;
 
-  bool current_state = this->parent_->get_display_light_state();
-  if (state != current_state) {
-    this->parent_->do_display_toggle();
-  }
-
-  this->publish_state(state);
-}
+ protected:
+  void write_state(bool state) override;
+};
 
 }  // namespace ac
 }  // namespace midea
