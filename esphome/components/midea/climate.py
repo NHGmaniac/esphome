@@ -295,4 +295,4 @@ async def to_code(config):
     # MideaUART library requires WiFi (WiFi auto-enables Network via dependency mapping)
     if CORE.is_esp32:
         cg.add_library("WiFi", None)
-    cg.add_library("MideaUART", None, "https://github.com/greyhash-dev/MideaUART")
+    cg.add_library("MideaUART", None, "https://github.com/greyhash-dev/MideaUART#adding-light")
