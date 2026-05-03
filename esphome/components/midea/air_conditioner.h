@@ -34,7 +34,6 @@ class AirConditioner : public ApplianceBase<dudanov::midea::ac::AirConditioner>,
   void set_power_sensor(Sensor *sensor) { this->power_sensor_ = sensor; }
   void set_display_light_switch(Switch *switch_) { this->display_light_switch_ = switch_; }
   bool get_display_light_state() const { return this->base_.getLight() == dudanov::midea::ac::Display::DISPLAY_ON; }
-  void set_power_multiplier(float multiplier) { this->power_multiplier_ = multiplier; }
   void on_status_change() override;
 
   /* ############### */
@@ -66,8 +65,6 @@ class AirConditioner : public ApplianceBase<dudanov::midea::ac::AirConditioner>,
   Sensor *humidity_sensor_{nullptr};
   Sensor *power_sensor_{nullptr};
   Switch *display_light_switch_{nullptr};
-  float power_multiplier_{1.0f};
-
 };
 
 }  // namespace ac
